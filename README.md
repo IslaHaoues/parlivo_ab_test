@@ -16,6 +16,14 @@ Does showing visitors a concrete preview of their first week make them more like
 | Primary metric | Click rate = visitors who clicked ÷ visitors who saw the page | Same |
 | Guardrail | Page load time | Same |
 
+### Control (A)
+
+![Control: headline, subheadline and the "Get my plan" button](images/control.png)
+
+### Variant (B)
+
+![Variant: the same page with a "Your first week" plan preview above the button](images/variant.png)
+
 ## How it works
 
 | Job | Tool | What it does here |
@@ -62,5 +70,6 @@ With an assumed 10% click rate and a minimum detectable effect of 20% relative (
 - `index.html`: the landing page, both variants, GrowthBook and GA4 code
 - `demo.html`: the page after the click; it states clearly that this is a portfolio demo
 - `styles.css`: the design, mobile first
+- `images/`: screenshots of the control and the variant for this README
 
 No emails, forms or payment details are collected. The footer tells visitors that the page uses Google Analytics to count visits and clicks.
