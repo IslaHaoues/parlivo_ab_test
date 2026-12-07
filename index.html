@@ -6,14 +6,25 @@
   <title>Parlivo – Speak a new language in 10 minutes a day</title>
   <link rel="stylesheet" href="styles.css">
 
-  <!-- Tracking callback: logs which experiment variation the visitor saw (must load before GrowthBook) -->
+  <!-- Google Analytics 4: loads the Google tag and counts page views -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XE6WW88MEY"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XE6WW88MEY');
+  </script>
+
+  <!-- Tracking callback: sends the visitor's experiment variation to GA4 (must load before GrowthBook) -->
   <script>
     window.growthbook_config = window.growthbook_config || {};
     window.growthbook_config.trackingCallback = (experiment, result) => {
-      console.log("Viewed Experiment", {
-        experimentId: experiment.key,
-        variationId: result.key
+      window.parlivoVariation = String(result.key);
+      gtag('event', 'experiment_viewed', {
+        experiment_id: experiment.key,
+        variation_id: String(result.key)
       });
+      console.log("Viewed Experiment", { experimentId: experiment.key, variationId: result.key });
     };
   </script>
 
@@ -90,8 +101,19 @@
   <footer class="site-footer">
     <div class="container">
       <p>Parlivo is a fictional brand created for a portfolio A/B testing demo.</p>
+      <p>This demo uses Google Analytics to count visits and button clicks.</p>
     </div>
   </footer>
 
+  <!-- CTA click tracking: sends a GA4 event when "Get my plan" is clicked -->
+  <script>
+    document.querySelector('.hero .button').addEventListener('click', () => {
+      gtag('event', 'cta_clicked', {
+        experiment_id: 'plan-preview-test',
+        variation_id: window.parlivoVariation || 'unassigned',
+        transport_type: 'beacon'
+      });
+    });
+  </script>
 </body>
 </html>
