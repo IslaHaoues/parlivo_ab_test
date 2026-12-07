@@ -1,0 +1,131 @@
+/* ===== Colours and basics ===== */
+:root {
+  --accent: #2f6fed;        /* the single accent colour */
+  --accent-dark: #1f56c4;   /* darker shade for button hover */
+  --text: #1f2933;
+  --muted: #5f6c7b;
+  --bg-soft: #f4f7fd;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  line-height: 1.6;
+  display: flex;            /* keeps the footer at the bottom on short pages */
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* ===== Header ===== */
+.site-header {
+  padding: 1rem 0;
+  border-bottom: 1px solid #e5e9f0;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* ===== Hero ===== */
+.hero {
+  padding: 3rem 0;
+  text-align: center;
+  background: var(--bg-soft);
+}
+
+.hero h1 {
+  font-size: 2rem;
+  line-height: 1.2;
+  margin: 0 0 0.75rem;
+}
+
+.subheadline {
+  color: var(--muted);
+  font-size: 1.1rem;
+  margin: 0 0 1.75rem;
+}
+
+/* ===== Button ===== */
+.button {
+  display: inline-block;
+  padding: 0.9rem 2rem;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 999px;
+}
+
+.button:hover,
+.button:focus-visible {
+  background: var(--accent-dark);
+}
+
+/* ===== Benefits (stacked on mobile) ===== */
+.benefits {
+  padding: 3rem 0;
+}
+
+.benefits-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.benefit {
+  padding: 1.5rem;
+  border: 1px solid #e5e9f0;
+  border-radius: 12px;
+}
+
+.benefit h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.4rem;
+  color: var(--accent);
+}
+
+.benefit p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* ===== Footer ===== */
+.site-footer {
+  padding: 1.5rem 0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--muted);
+  border-top: 1px solid #e5e9f0;
+}
+
+/* ===== Larger screens ===== */
+@media (min-width: 768px) {
+  .hero {
+    padding: 5rem 0;
+  }
+
+  .hero h1 {
+    font-size: 3rem;
+  }
+
+  .benefits-grid {
+    grid-template-columns: repeat(3, 1fr); /* three benefits side by side */
+  }
+}
