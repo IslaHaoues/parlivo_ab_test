@@ -5,6 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Parlivo – Speak a new language in 10 minutes a day</title>
   <link rel="stylesheet" href="styles.css">
+
+  <!-- Tracking callback: logs which experiment variation the visitor saw (must load before GrowthBook) -->
+  <script>
+    window.growthbook_config = window.growthbook_config || {};
+    window.growthbook_config.trackingCallback = (experiment, result) => {
+      console.log("Viewed Experiment", {
+        experimentId: experiment.key,
+        variationId: result.key
+      });
+    };
+  </script>
+
+  <!-- GrowthBook SDK: loads the experiment library and fetches feature settings -->
+  <script async
+    data-api-host="https://cdn.growthbook.io"
+    data-client-key="sdk-ofbEY1o8Ta7cm6V"
+    src="https://cdn.jsdelivr.net/npm/@growthbook/growthbook/dist/bundles/auto.min.js"
+  ></script>
+
+  <!-- Variant switch: shows #plan-preview only when the "show-plan-preview" feature is on -->
+  <script>
+    window.growthbook_queue = window.growthbook_queue || [];
+    window.growthbook_queue.push((gb) => {
+      function applyVariant() {
+        const preview = document.getElementById("plan-preview");
+        if (preview) preview.hidden = !gb.isOn("show-plan-preview");
+      }
+      applyVariant();
+      document.addEventListener("growthbookdata", applyVariant);
+    });
+  </script>
 </head>
 <body>
 
