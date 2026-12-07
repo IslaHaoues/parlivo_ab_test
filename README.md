@@ -2,13 +2,15 @@
 
 A working A/B test on a live landing page: two variants, a 50/50 split, event tracking per variant and automatic deployment. Parlivo is a **fictional** language-learning brand made for this portfolio project.
 
+> **Part of a three-project experimentation series:** [1. Find the problem: funnel teardown](https://github.com/IslaHaoues/babbel-funnel-teardown) → **2. Test a fix: live A/B test** (this one) → [3. Read the result: A/B test analysis](https://github.com/IslaHaoues/landing-page-ab-test-analysis) · [All projects](https://github.com/IslaHaoues)
+
 **Live page:** [parlivoabtest.vercel.app](https://parlivoabtest.vercel.app)
 
 ## The question
 
 Does showing visitors a concrete preview of their first week make them more likely to click "Get my plan"?
 
-**Hypothesis:** Because people often decide without seeing what they will actually get, we believe showing a short "Your first week" plan preview above the button, for all visitors, will raise the button click rate, because the value becomes specific. We'll know when the click rate per visitor rises without the page loading more slowly.
+**Hypothesis:** Because people often decide without seeing what they will actually get (finding F1 in my [funnel teardown](https://github.com/IslaHaoues/babbel-funnel-teardown)), we believe showing a short "Your first week" plan preview above the button, for all visitors, will raise the button click rate, because the value becomes specific. We'll know when the click rate per visitor rises without the page loading more slowly.
 
 | | Control (A) | Variant (B) |
 | --- | --- | --- |
